@@ -1,7 +1,5 @@
 RECIPIENT_FIELD_TO = 1 # OlMailRecipientType.olTo
 
-# Bekommt mail_item.Recipients
-
 def get_addresses(all_recipients):
     """Erwartet Recipients-Collection des Mailitems (COM-Objekt).
 
@@ -26,3 +24,14 @@ def get_addresses(all_recipients):
             else:
                 addresses.append(recipient.Address)
     return addresses
+
+IGNORED_DOMAINS = {
+    'tga-consulting.ag', # eigene Domain
+    'tga-consulting.de', # eigene alte Domain, wird noch sporadisch verwendet
+    'softbox.de' # IT-Dienstleister
+}
+
+def get_target_domains(addresses, ignored_domains):
+    target_domains = set()
+
+    return target_domains
