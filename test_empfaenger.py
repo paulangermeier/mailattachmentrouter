@@ -20,13 +20,14 @@ for eingabe, sollwert in address_cases:
     istwert = get_addresses(mail_item.Recipients)
     assert sorted(istwert) == sorted(sollwert), f'\n Eingabe: {eingabe!r} \n Ist: {istwert!r} \n Soll: {sollwert!r}'
 
-
 domain_cases = [
     (['Paul.Angermeier@tga-consulting.ag', 'steffen.hoelle@tga-consulting.ag'], set()),
     ([], set() ),
     (['Paul.Angermeier@TGA-Consulting.ag', 'max.mustermann@example.com', 'maximiliane.mustermann@example.com', 'huber@sanitaer.example'], {'example.com', 'sanitaer.example'}),
     (['paul.angermeier@TGA-consulting.ag', 'thomas.kulle@tga-consulting.de', 'maier@rlt-maier.example', 'ticket@softbox.de'], {'rlt-maier.example'}),
-    (['max.mustermann@example.com', 'huber@sanitaer.example', 'maier@rlt-maier.example', 'Jonas Klatte', ], {'example.com', 'sanitaer.example', 'rlt-maier.example'})
+    (['max.mustermann@example.com', 'huber@sanitaer.example', 'maier@rlt-maier.example', 'Jonas Klatte'], {'example.com', 'sanitaer.example', 'rlt-maier.example'}),
+    (['paul.angermeier@tga-consulting.ag', 'huber@sanitaer.example', 'Jonas Klatte', 'next@'], {'sanitaer.example'}),
+    (['paul.angermeier@tga-consulting.ag', 'huber@sanitaer.example', 'Jonas Klatte', '@next@'], {'sanitaer.example'})
 ]
 
 IGNORED_TEST_DOMAINS = {

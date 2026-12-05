@@ -32,6 +32,18 @@ IGNORED_DOMAINS = {
 }
 
 def get_target_domains(addresses, ignored_domains):
+    normalized_ignored_domains = {domain.lower() for domain in ignored_domains}
     target_domains = set()
-
+    for address in addresses: 
+        if '@' not in address: 
+            continue
+        split_address = address.split('@', 1)
+        domain = split_address[1].lower()
+        if domain == '' or '@' in domain:
+            # Ungültige Adresse (leere Domain oder mehrere '@): kein eindeutiges
+            # Unternehmen ableitbar. Nicht raten, sondern überspringen (G2).
+            continue
+        if domain in normalized_ignored_domains: 
+            continue
+        target_domains.add(domain)
     return target_domains
