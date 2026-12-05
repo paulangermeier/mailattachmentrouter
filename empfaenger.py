@@ -32,6 +32,22 @@ IGNORED_DOMAINS = {
 }
 
 def get_target_domains(addresses, ignored_domains):
+    """Erwartet Liste von Adress-Strings (addresses) und eine Sammlung von
+    Domains, deren Empfänger nie Ablageziel sind (ignored_domains).
+
+    Zurückgegeben wird ein Set mit den Domains der Ablageziele, kleingeschrieben
+    und ohne Duplikate (R13).
+
+    Ignoriert werden Adresseon ohne '@', mit leerer Domain oder mit mehreren
+    '@' ohne eine Meldung (R10.2).
+    Die Domain wird aus dem Teil nach dem '@' in Kleinbuchstaben generiert (R10.3).
+    Ignorierliste (R10.4): Vergleich unabhängig von Groß-/Kleinschreibung, beide
+    Seiten werden normalisiert. Die Schreibweise der übergebenen Liste ist damit
+    egal.
+
+    Leerer Fall: keine Eingabe oder kein Ablageziel → leeres Set (die Entscheidung
+    trifft das Hauptprogramm, R14).
+    """
     normalized_ignored_domains = {domain.lower() for domain in ignored_domains}
     target_domains = set()
     for address in addresses: 
